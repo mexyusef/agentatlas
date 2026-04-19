@@ -1,0 +1,14 @@
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.web.json",
+  "compilerOptions": {
+    "composite": true,
+    "baseUrl": ".",
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
+  },
+  "include": [
+    "src/app/renderer/**/*.ts",
+    "src/app/renderer/**/*.tsx",
+    "src/test/**/*.ts",
+    "src/shared/**/*.ts"
+  ]
+}

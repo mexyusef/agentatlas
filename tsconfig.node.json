@@ -1,0 +1,16 @@
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.node.json",
+  "compilerOptions": {
+    "composite": true,
+    "types": ["node", "electron"],
+    "baseUrl": "."
+  },
+  "include": [
+    "electron.vite.config.ts",
+    "src/app/main/**/*.ts",
+    "src/app/preload/**/*.ts",
+    "src/platform/**/*.ts",
+    "src/shared/**/*.ts"
+  ]
+}
+

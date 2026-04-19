@@ -1,0 +1,94 @@
+{
+  "name": "agentatlas",
+  "version": "0.1.0",
+  "productName": "AgentAtlas",
+  "description": "Infinite canvas agent manager.",
+  "main": "out/main/index.js",
+  "license": "MIT",
+  "author": "Yusef Ulum (https://github.com/mexyusef/)",
+  "homepage": "https://github.com/mexyusef/agentatlas",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mexyusef/agentatlas.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mexyusef/agentatlas/issues"
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "canvas",
+    "agents",
+    "terminal",
+    "workflow"
+  ],
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "check": "tsc -b tsconfig.node.json tsconfig.web.json --noEmit",
+    "test": "vitest run",
+    "release:audit": "node scripts/release-audit.mjs",
+    "package:dir": "pnpm build && electron-builder --dir",
+    "dist:win": "pnpm build && electron-builder --win nsis",
+    "release:check": "pnpm check && pnpm test && pnpm package:dir && pnpm release:audit"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xyflow/react": "^12.10.1",
+    "better-sqlite3": "^12.8.0",
+    "node-pty": "^1.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "xterm": "^5.3.0",
+    "zustand": "^5.0.11"
+  },
+  "devDependencies": {
+    "@electron-toolkit/tsconfig": "^1.0.1",
+    "@electron/rebuild": "^4.0.3",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.19.15",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^35.7.5",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^5.0.0",
+    "jsdom": "^29.0.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^4.1.4"
+  },
+  "build": {
+    "appId": "com.mexyusef.agentatlas",
+    "productName": "AgentAtlas",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "extensions/**/*",
+      "package.json",
+      "LICENSE",
+      "README.md"
+    ],
+    "extraMetadata": {
+      "main": "out/main/index.js"
+    },
+    "win": {
+      "target": [
+        "dir",
+        "nsis"
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

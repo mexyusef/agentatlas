@@ -1,0 +1,23 @@
+{
+  "id": "workspace-lens",
+  "name": "Workspace Lens",
+  "version": "0.1.0",
+  "sdkVersion": 1,
+  "tier": "power",
+  "description": "Generates notes and lens cards from current workspace context.",
+  "main": "main.js",
+  "permissions": ["workspace.read"],
+  "contributes": {
+    "nodes": [
+      {
+        "type": "lens-card",
+        "title": "Lens Card",
+        "description": "A perspective card for risks, blockers, or review focus.",
+        "defaultSize": { "width": 320, "height": 220 },
+        "defaultData": {
+          "body": "{\n  \"lens\": \"risk\",\n  \"observations\": []\n}"
+        }
+      }
+    ]
+  }
+}

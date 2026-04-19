@@ -1,0 +1,22 @@
+{
+  "id": "architecture-cards",
+  "name": "Architecture Cards",
+  "version": "0.1.0",
+  "sdkVersion": 1,
+  "tier": "safe",
+  "description": "Adds canvas cards for architecture decisions and implementation checkpoints.",
+  "permissions": [],
+  "contributes": {
+    "nodes": [
+      {
+        "type": "decision-card",
+        "title": "Decision Card",
+        "description": "Capture a technical decision with tradeoffs and owner.",
+        "defaultSize": { "width": 340, "height": 240 },
+        "defaultData": {
+          "body": "{\n  \"decision\": \"\",\n  \"tradeoffs\": [],\n  \"owner\": \"\"\n}"
+        }
+      }
+    ]
+  }
+}
